@@ -28,3 +28,4 @@ console.log('\n5. Create GitHub repository and push:');
 console.log('   git remote add origin https://github.com/yourusername/restory-hub.git');
 console.log('   git branch -M main');
 console.log('   git push -u origin main');
+

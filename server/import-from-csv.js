@@ -55,3 +55,4 @@ console.log('\n📊 Expected CSV format:');
 console.log('IMEI,Model,Purchase Date,Warranty (months)');
 console.log('123456789012345,iPhone 14 Pro,2024-01-15,12');
 console.log('987654321098765,MacBook Air M2,2024-03-20,24');
+
