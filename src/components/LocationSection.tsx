@@ -1,8 +1,62 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Clock, Phone, Mail, Navigation } from "lucide-react";
+import { MapPin, Clock, Phone, Mail, Navigation, Map } from "lucide-react";
+import { useState } from "react";
 
 const LocationSection = () => {
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [isGettingLocation, setIsGettingLocation] = useState(false);
+
+  const storeLocation = {
+    lat: 15.8497, // Belagavi coordinates
+    lng: 74.4977,
+    address: "Plot No # 5730, Congress Rd, Beside Hotel Masterchef, Ashraywadi, Maratha Colony, Tilakwadi, Belagavi, Karnataka 590006"
+  };
+
+  const handlePreviewLocation = () => {
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=Restory+Gadgets`;
+    window.open(mapsUrl, '_blank');
+  };
+
+  const handleGetDirections = () => {
+    const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(storeLocation.address)}`;
+    window.open(directionsUrl, '_blank');
+  };
+
+  const handleContactUs = () => {
+    const email = 'info@restory.com';
+    const subject = 'Inquiry about ReStory Products';
+    const body = 'Hello, I would like to know more about your pre-owned Apple products.';
+    const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(mailtoUrl);
+  };
+
+  const handleGetCurrentLocation = () => {
+    setIsGettingLocation(true);
+    
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setUserLocation({ lat: latitude, lng: longitude });
+          setIsGettingLocation(false);
+          
+          // Open Google Maps with user's location and directions to store
+          const directionsUrl = `https://www.google.com/maps/dir/${latitude},${longitude}/${encodeURIComponent(storeLocation.address)}`;
+          window.open(directionsUrl, '_blank');
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          setIsGettingLocation(false);
+          alert('Unable to get your location. Please try again or use the "Get Directions" button.');
+        }
+      );
+    } else {
+      setIsGettingLocation(false);
+      alert('Geolocation is not supported by this browser.');
+    }
+  };
+
   return (
     <section id="location" className="py-20 bg-gradient-to-b from-restory-tech to-background">
       <div className="container mx-auto px-4">
@@ -62,11 +116,18 @@ const LocationSection = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Button className="bg-restory-green hover:bg-restory-green-dark text-primary-foreground">
+                  <Button 
+                    className="bg-restory-green hover:bg-restory-green-dark text-primary-foreground"
+                    onClick={handleGetDirections}
+                  >
                     <Navigation className="w-4 h-4 mr-2" />
                     Get Directions
                   </Button>
-                  <Button variant="outline" className="border-restory-green text-restory-green hover:bg-restory-green hover:text-primary-foreground">
+                  <Button 
+                    variant="outline" 
+                    className="border-restory-green text-restory-green hover:bg-restory-green hover:text-primary-foreground"
+                    onClick={handleContactUs}
+                  >
                     <Mail className="w-4 h-4 mr-2" />
                     Contact Us
                   </Button>
@@ -123,15 +184,28 @@ const LocationSection = () => {
                   <div>
                     <h3 className="text-xl font-semibold text-foreground mb-2">Interactive Map</h3>
                     <p className="text-muted-foreground max-w-xs">
-                      Detailed map and directions will be available when our store opens
+                      Preview our location and get directions to our store
                     </p>
                   </div>
-                  <Button 
-                    variant="outline" 
-                    className="border-restory-green text-restory-green hover:bg-restory-green hover:text-primary-foreground"
-                  >
-                    Preview Location
-                  </Button>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <Button 
+                      variant="outline" 
+                      className="border-restory-green text-restory-green hover:bg-restory-green hover:text-primary-foreground"
+                      onClick={handlePreviewLocation}
+                    >
+                      <Map className="w-4 h-4 mr-2" />
+                      Preview Location
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="border-restory-green text-restory-green hover:bg-restory-green hover:text-primary-foreground"
+                      onClick={handleGetCurrentLocation}
+                      disabled={isGettingLocation}
+                    >
+                      <Navigation className="w-4 h-4 mr-2" />
+                      {isGettingLocation ? "Detecting..." : "Get Detection"}
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Decorative Elements */}

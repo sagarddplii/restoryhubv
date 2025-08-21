@@ -21,6 +21,9 @@ const WarrantyCheck = () => {
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
 
+  // Get API URL from environment or use localhost for development
+  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!imei.trim()) return;
@@ -30,7 +33,7 @@ const WarrantyCheck = () => {
     setResult(null);
 
     try {
-      const response = await fetch('http://localhost:3001/api/check-warranty', {
+      const response = await fetch(`${API_BASE_URL}/api/check-warranty`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -169,7 +172,7 @@ const WarrantyCheck = () => {
                 {/* Status Badge */}
                 <div className="flex justify-center">
                   <div className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                    result.status === "Under Warranty" 
+                    result.status === "Under Warranty"
                       ? "bg-green-500/20 text-green-400 border border-green-500/30"
                       : "bg-orange-500/20 text-orange-400 border border-orange-500/30"
                   }`}>
@@ -215,7 +218,7 @@ const WarrantyCheck = () => {
                 {/* Additional Info */}
                 <div className="bg-green-500/5 rounded-lg p-4 border border-green-500/20">
                   <p className="text-white/80 text-sm text-center">
-                    {result.status === "Under Warranty" 
+                    {result.status === "Under Warranty"
                       ? "Your device is covered under ReStory warranty. Contact us for any support needs."
                       : "Your warranty has expired. Contact us for repair services and extended warranty options."
                     }

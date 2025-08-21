@@ -50,3 +50,4 @@ warrantyData.forEach(item => {
   console.log(`   IMEI: ${item.IMEI} | Model: ${item.Model} | Purchase: ${item['Purchase Date']} | Warranty: ${item['Warranty (months)']} months`);
 });
 
+

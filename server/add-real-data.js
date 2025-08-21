@@ -38,3 +38,4 @@ console.log('- Model: Device model name');
 console.log('- Purchase Date: YYYY-MM-DD format');
 console.log('- Warranty (months): Number of months warranty is valid');
 
+
